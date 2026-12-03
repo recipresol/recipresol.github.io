@@ -1,0 +1,105 @@
+:root {
+    --text-primary: #000000;
+    --header-bg-color: #dcdcdc;
+    --header-border-color: #939393;
+    --logo-color: #000000;
+    --header-link-color: #383838;
+    --footer-border-color: #c0c0c0;
+    --footer-text-color: #c0c0c0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: grid;
+    grid-template-areas: 
+        "head head head"
+        "... main ..."
+        "... foot ...";
+    grid-template-rows: 100px 1fr 80px;
+    grid-template-columns: 1fr minmax(0, 700px) 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.site-header {
+    grid-area: head;
+    display: grid;
+    grid-template-columns: 1fr minmax(min-content, 500px) 1fr;
+    background-color: var(--header-bg-color);
+    padding: 1rem 1.5rem .5rem 1.5rem;
+    border-bottom: 2px solid var(--header-border-color);
+}
+
+.site-header > div {
+    grid-column: 2;
+    display: grid;
+    grid-template-areas: 
+        "logo logo"
+        "outs navs";
+    align-items: center;
+    column-gap: 1rem;
+}
+
+.header-logo {
+    grid-area: logo;
+    text-decoration: none;
+    color: inherit;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--logo-color);
+}
+
+.header-outlinks {
+    grid-area: outs;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-outlinks a,
+.header-nav a {
+    text-decoration: none;
+    color: inherit;
+    color: var(--header-link-color);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.github-link::before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    mask: url("/assets/icons/github.svg") center / contain no-repeat;
+    background-color: currentColor;
+}
+
+ul {
+    list-style-type: none;
+}
+
+.header-nav {
+    grid-area: navs;
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    gap: 1rem;
+}
+
+main {
+    grid-area: main;
+    padding: 2rem 1rem 2rem 1rem;
+}
+
+footer {
+    grid-area: foot;
+    border-top: 1px solid var(--footer-border-color);
+    padding: 1rem 1rem 1rem 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    color: var(--footer-text-color);
+}
